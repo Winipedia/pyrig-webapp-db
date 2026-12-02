@@ -28,7 +28,7 @@ classifiers = [
 ]
 dependencies = [
   "pyrig>=19.60.3",
-  "pyrig-webapp>=0.22.1",
+  "pyrig-webapp>=0.24.0",
   "reflex>=0.11.0",
 ]
 
