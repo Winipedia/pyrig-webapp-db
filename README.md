@@ -55,6 +55,6 @@
 
 ---
 
-> Add your description here
+> A pyrig-webapp plugin that adds database functionality.
 
 ---

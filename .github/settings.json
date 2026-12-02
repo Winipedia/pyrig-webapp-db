@@ -4,7 +4,7 @@
   },
   "repository": {
     "name": "pyrig-webapp-db",
-    "description": "Add your description here",
+    "description": "A pyrig-webapp plugin that adds database functionality.",
     "homepage": "https://Winipedia.github.io/pyrig-webapp-db",
     "default_branch": "main",
     "delete_branch_on_merge": true,
