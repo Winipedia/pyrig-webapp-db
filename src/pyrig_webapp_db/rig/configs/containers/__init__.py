@@ -1,1 +1,1 @@
-"""Package initialization."""
+"""Container configuration integrations."""

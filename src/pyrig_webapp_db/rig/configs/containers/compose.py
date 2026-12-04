@@ -1,9 +1,100 @@
-"""Compose configuration management."""
+"""Container compose configuration management."""
+
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any, override
 
 from pyrig_webapp.rig.configs.containers.compose import (
     ComposeConfigFile as BaseComposeConfigFile,
 )
 
+from pyrig_webapp_db.rig.tools.database import Database
+
 
 class ComposeConfigFile(BaseComposeConfigFile):
-    """You can override methods from the base class to customize behavior."""
+    """Configure the web app and its persistent database."""
+
+    @override
+    def named_volumes(self) -> dict[str, Any]:
+        """Return named volumes for the web app and database."""
+        return {
+            **super().named_volumes(),
+            self.volume_name_database_data(): {},
+        }
+
+    @override
+    def service_app_environment(self) -> dict[str, Any]:
+        """Return environment variables for the web app database connection."""
+        return {
+            **super().service_app_environment(),
+            Database.I.env_var_framework_db_url(): Database.I.connection_url(),
+            Database.I.env_var_framework_async_db_url(): Database.I.connection_url(),
+            Database.I.env_var_client_host(): self.service_database_name(),
+            Database.I.env_var_client_user(): Database.I.default_user(),
+            Database.I.env_var_client_password(): (
+                f"${{{Database.I.env_var_password()}:?}}"
+            ),
+        }
+
+    @override
+    def services(self) -> tuple[Callable[[], dict[str, Any]], ...]:
+        """Return service factories for the composed application."""
+        return (*super().services(), self.service_database)
+
+    def service_database_name(self) -> str:
+        """Return the database container service name."""
+        return self.service_name(self.service_database)
+
+    def service_database(self) -> dict[str, Any]:
+        """Build the database container service configuration."""
+        return self.service(**self.service_database_settings())
+
+    def service_database_settings(self) -> dict[str, Any]:
+        """Return settings for the database container service."""
+        return {
+            "image": self.service_database_image(),
+            "pull_policy": self.service_database_pull_policy(),
+            "environment": self.service_database_environment(),
+            "volumes": self.service_database_volumes(),
+            "depends_on": self.service_database_depends_on(),
+            "healthcheck": self.service_database_healthcheck(),
+            "cap_add": self.service_database_cap_add(),
+        }
+
+    def service_database_cap_add(self) -> list[str]:
+        """Return capabilities required by the database container."""
+        return ["CHOWN", "DAC_OVERRIDE", "SETGID", "SETUID"]
+
+    def service_database_depends_on(self) -> dict[str, Any]:
+        """Return the database container service dependencies."""
+        return {}
+
+    def service_database_environment(self) -> dict[str, Any]:
+        """Return environment variables for the database container."""
+        password = Database.I.env_var_password()
+        return {Database.I.env_var_image_password(): f"${{{password}:?}}"}
+
+    def service_database_healthcheck(self) -> dict[str, Any]:
+        """Return the database container health check."""
+        return {"test": ["CMD", *Database.I.healthcheck_args()]}
+
+    def service_database_image(self) -> str:
+        """Return the database container image."""
+        return Database.I.container_image()
+
+    def service_database_pull_policy(self) -> str:
+        """Return the database image pull policy."""
+        return "always"
+
+    def service_database_volumes(self) -> list[dict[str, Any]]:
+        """Return persistent volume mounts for the database."""
+        return [
+            self.volume(
+                Path(self.volume_name_database_data()),
+                Database.I.data_directory(),
+            ),
+        ]
+
+    def volume_name_database_data(self) -> str:
+        """Return the name of the persistent database volume."""
+        return "database-data"

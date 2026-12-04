@@ -1,6 +1,6 @@
 [project]
 name = "pyrig-webapp-db"
-version = "0.2.0"
+version = "0.4.0"
 description = "A pyrig-webapp plugin that adds database functionality."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -27,9 +27,10 @@ classifiers = [
   "Typing :: Typed",
 ]
 dependencies = [
-  "pyrig>=19.60.3",
-  "pyrig-webapp>=0.24.0",
-  "reflex>=0.11.0",
+  "psycopg[binary]>=3.3.9",
+  "pyrig>=19.63.0",
+  "pyrig-webapp>=0.34.0",
+  "reflex[db]>=0.11.0",
 ]
 
 [project.urls]
@@ -86,6 +87,7 @@ root = "src"
 
 [tool.deptry.per_rule_ignores]
 DEP002 = [
+  "psycopg",
   "pyrig",
   "reflex",
 ]

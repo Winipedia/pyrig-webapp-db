@@ -2,6 +2,12 @@
 "name": "pyrig-webapp-db"
 "services":
   "app":
+    "environment":
+      "PGHOST": "database"
+      "PGPASSWORD": "${DATABASE_PASSWORD:?}"
+      "PGUSER": "postgres"
+      "REFLEX_ASYNC_DB_URL": "postgresql+psycopg://"
+      "REFLEX_DB_URL": "postgresql+psycopg://"
     "restart": "always"
     "healthcheck":
       "test":
@@ -15,18 +21,58 @@
       - "ALL"
     "security_opt":
       - "no-new-privileges:true"
+  "database":
+    "image": "docker.io/library/postgres:latest"
+    "pull_policy": "always"
+    "environment":
+      "POSTGRES_PASSWORD": "${DATABASE_PASSWORD:?}"
+    "volumes":
+      -
+        "type": "volume"
+        "source": "database-data"
+        "target": "/var/lib/postgresql"
+    "restart": "always"
+    "healthcheck":
+      "test":
+        - "CMD"
+        - "pg_isready"
+        - "--host=localhost"
+        - "--username=postgres"
+    "cap_drop":
+      - "ALL"
+    "cap_add":
+      - "CHOWN"
+      - "DAC_OVERRIDE"
+      - "SETGID"
+      - "SETUID"
+    "security_opt":
+      - "no-new-privileges:true"
   "web-server":
     "image": "docker.io/library/caddy:latest"
     "pull_policy": "always"
     "environment":
       "SITE_ADDRESS": "${SITE_ADDRESS:-localhost}"
     "ports":
-      - "8080:80"
-      - "8443:443"
-      - "8443:443/udp"
+      -
+        "target": 443
+        "published": 8443
+      -
+        "target": 443
+        "published": 8443
+        "protocol": "udp"
+      -
+        "target": 80
+        "published": 8080
     "volumes":
-      - "./caddy:/etc/caddy:ro"
-      - "web-server-data:/data"
+      -
+        "type": "volume"
+        "source": "web-server-data"
+        "target": "/data"
+      -
+        "type": "bind"
+        "source": "./caddy"
+        "target": "/etc/caddy"
+        "read_only": true
     "restart": "always"
     "healthcheck":
       "test":
@@ -41,5 +87,6 @@
     "security_opt":
       - "no-new-privileges:true"
 "volumes":
+  "database-data": {}
   "web-server-data": {}
 ...

@@ -1,1 +1,1 @@
-"""The top-level package for the project."""
+"""Plugin for database-backed web applications."""

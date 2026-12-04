@@ -1,1 +1,1 @@
-"""Package initialization."""
+"""Generated project configuration integrations."""
