@@ -6,7 +6,8 @@ from http import HTTPStatus
 import pytest
 import reflex as rx
 import requests
-from pyrig_webapp.app import index
+
+from pyrig_webapp_db.app import index
 
 
 def test_index() -> None:
