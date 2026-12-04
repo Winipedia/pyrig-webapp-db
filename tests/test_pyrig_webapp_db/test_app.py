@@ -18,7 +18,7 @@ def test_index() -> None:
 @pytest.mark.filterwarnings("ignore::urllib3.exceptions.InsecureRequestWarning")
 def test_web_app_site() -> None:
     """Test method."""
-    ip = "92.6.170.134"
+    ip = "130.61.78.155"
     http_url = f"http://{ip}"
     https_url = f"https://{ip}"
 
