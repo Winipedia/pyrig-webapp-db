@@ -5,7 +5,8 @@ from typing import override
 
 from pyrig.core.subprocesses import Args
 from pyrig.rig.tools.base.tool import Group, Tool
-from pyrig_webapp.rig.tools.web_app.framework import WebAppFramework
+
+from pyrig_webapp_db.rig.tools.web_app.framework import WebAppFramework
 
 
 class Database(Tool):
@@ -68,14 +69,6 @@ class Database(Tool):
     def env_var_client_user(self) -> str:
         """Return the database client user variable name."""
         return "PGUSER"
-
-    def env_var_framework_async_db_url(self) -> str:
-        """Return the framework's asynchronous database URL variable name."""
-        return "REFLEX_ASYNC_DB_URL"
-
-    def env_var_framework_db_url(self) -> str:
-        """Return the framework's database URL variable name."""
-        return "REFLEX_DB_URL"
 
     def env_var_image_password(self) -> str:
         """Return the database image password variable name."""

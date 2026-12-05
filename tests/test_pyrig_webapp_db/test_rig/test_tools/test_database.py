@@ -47,14 +47,6 @@ class TestDatabase:
         """Test method."""
         assert Database.I.env_var_client_user() == "PGUSER"
 
-    def test_env_var_framework_async_db_url(self) -> None:
-        """Test method."""
-        assert Database.I.env_var_framework_async_db_url() == "REFLEX_ASYNC_DB_URL"
-
-    def test_env_var_framework_db_url(self) -> None:
-        """Test method."""
-        assert Database.I.env_var_framework_db_url() == "REFLEX_DB_URL"
-
     def test_env_var_image_password(self) -> None:
         """Test method."""
         assert Database.I.env_var_image_password() == "POSTGRES_PASSWORD"

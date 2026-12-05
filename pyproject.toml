@@ -1,6 +1,6 @@
 [project]
 name = "pyrig-webapp-db"
-version = "0.4.1"
+version = "0.5.0"
 description = "A pyrig-webapp plugin that adds database functionality."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -29,7 +29,7 @@ classifiers = [
 dependencies = [
   "psycopg[binary]>=3.3.9",
   "pyrig>=19.63.0",
-  "pyrig-webapp>=0.34.0",
+  "pyrig-webapp>=0.37.0",
   "reflex[db]>=0.11.0",
 ]
 

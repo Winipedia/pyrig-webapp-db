@@ -13,6 +13,12 @@ class TestComposeConfigFile:
             "database-data": {},
         }
 
+    def test_service_app_depends_on(self) -> None:
+        """Test method."""
+        assert ComposeConfigFile.I.service_app_depends_on() == {
+            "database": {"condition": "service_healthy"},
+        }
+
     def test_service_app_environment(self) -> None:
         """Test method."""
         assert ComposeConfigFile.I.service_app_environment() == {
@@ -44,6 +50,8 @@ class TestComposeConfigFile:
                     "--host=localhost",
                     "--username=postgres",
                 ],
+                "start_period": "30s",
+                "start_interval": "1s",
             },
             "cap_drop": ["ALL"],
             "cap_add": ["CHOWN", "DAC_OVERRIDE", "SETGID", "SETUID"],
@@ -78,6 +86,8 @@ class TestComposeConfigFile:
                 "--host=localhost",
                 "--username=postgres",
             ],
+            "start_period": "30s",
+            "start_interval": "1s",
         }
 
     def test_service_database_image(self) -> None:
@@ -116,6 +126,8 @@ class TestComposeConfigFile:
                     "--host=localhost",
                     "--username=postgres",
                 ],
+                "start_period": "30s",
+                "start_interval": "1s",
             },
             "cap_add": ["CHOWN", "DAC_OVERRIDE", "SETGID", "SETUID"],
         }

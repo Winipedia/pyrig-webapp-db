@@ -9,6 +9,7 @@ from pyrig_webapp.rig.configs.containers.compose import (
 )
 
 from pyrig_webapp_db.rig.tools.database import Database
+from pyrig_webapp_db.rig.tools.web_app.framework import WebAppFramework
 
 
 class ComposeConfigFile(BaseComposeConfigFile):
@@ -23,12 +24,17 @@ class ComposeConfigFile(BaseComposeConfigFile):
         }
 
     @override
+    def service_app_depends_on(self) -> dict[str, Any]:
+        """Wait for the database to become healthy before starting the app."""
+        return self.depends_on(service=self.service_database)
+
+    @override
     def service_app_environment(self) -> dict[str, Any]:
         """Return environment variables for the web app database connection."""
         return {
             **super().service_app_environment(),
-            Database.I.env_var_framework_db_url(): Database.I.connection_url(),
-            Database.I.env_var_framework_async_db_url(): Database.I.connection_url(),
+            WebAppFramework.I.env_var_db_url(): Database.I.connection_url(),
+            WebAppFramework.I.env_var_async_db_url(): Database.I.connection_url(),
             Database.I.env_var_client_host(): self.service_database_name(),
             Database.I.env_var_client_user(): Database.I.default_user(),
             Database.I.env_var_client_password(): (
@@ -76,7 +82,11 @@ class ComposeConfigFile(BaseComposeConfigFile):
 
     def service_database_healthcheck(self) -> dict[str, Any]:
         """Return the database container health check."""
-        return {"test": ["CMD", *Database.I.healthcheck_args()]}
+        return self.healthcheck(
+            test=("CMD", *Database.I.healthcheck_args()),
+            start_period="30s",
+            start_interval="1s",
+        )
 
     def service_database_image(self) -> str:
         """Return the database container image."""
