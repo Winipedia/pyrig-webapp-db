@@ -119,7 +119,7 @@ class TestComposeConfigFile:
                 },
             ],
             "depends_on": {},
-            "healthcheck": {
+            "health_check": {
                 "test": [
                     "CMD",
                     "pg_isready",
