@@ -77,9 +77,9 @@ class TestComposeConfigFile:
             "POSTGRES_PASSWORD": "${DATABASE_PASSWORD:?}",
         }
 
-    def test_service_database_healthcheck(self) -> None:
+    def test_service_database_health_check(self) -> None:
         """Test method."""
-        assert ComposeConfigFile.I.service_database_healthcheck() == {
+        assert ComposeConfigFile.I.service_database_health_check() == {
             "test": [
                 "CMD",
                 "pg_isready",

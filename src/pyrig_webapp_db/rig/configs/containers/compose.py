@@ -63,7 +63,7 @@ class ComposeConfigFile(BaseComposeConfigFile):
             "environment": self.service_database_environment(),
             "volumes": self.service_database_volumes(),
             "depends_on": self.service_database_depends_on(),
-            "healthcheck": self.service_database_healthcheck(),
+            "health_check": self.service_database_health_check(),
             "cap_add": self.service_database_cap_add(),
         }
 
@@ -80,10 +80,10 @@ class ComposeConfigFile(BaseComposeConfigFile):
         password = Database.I.env_var_password()
         return {Database.I.env_var_image_password(): f"${{{password}:?}}"}
 
-    def service_database_healthcheck(self) -> dict[str, Any]:
+    def service_database_health_check(self) -> dict[str, Any]:
         """Return the database container health check."""
-        return self.healthcheck(
-            test=("CMD", *Database.I.healthcheck_args()),
+        return self.health_check(
+            test=("CMD", *Database.I.health_check_args()),
             start_period="30s",
             start_interval="1s",
         )

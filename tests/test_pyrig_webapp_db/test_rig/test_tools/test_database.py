@@ -59,9 +59,9 @@ class TestDatabase:
         """Test method."""
         assert Database.I.group() == Group.TOOLING
 
-    def test_healthcheck_args(self) -> None:
+    def test_health_check_args(self) -> None:
         """Test method."""
-        assert Database.I.healthcheck_args() == Args(
+        assert Database.I.health_check_args() == Args(
             "pg_isready",
             "--host=localhost",
             "--username=postgres",

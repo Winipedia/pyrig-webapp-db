@@ -78,7 +78,7 @@ class Database(Tool):
         """Return the project database password variable name."""
         return "DATABASE_PASSWORD"
 
-    def healthcheck_args(self) -> Args:
+    def health_check_args(self) -> Args:
         """Return arguments for the database readiness check."""
         return Args(
             "pg_isready",
