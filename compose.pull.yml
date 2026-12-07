@@ -3,4 +3,7 @@
   "app":
     "image": "ghcr.io/winipedia/pyrig-webapp-db:latest"
     "pull_policy": "always"
+  "migration":
+    "image": "ghcr.io/winipedia/pyrig-webapp-db:latest"
+    "pull_policy": "always"
 ...

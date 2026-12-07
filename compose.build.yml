@@ -2,4 +2,6 @@
 "services":
   "app":
     "build": {}
+  "migration":
+    "build": {}
 ...

@@ -11,6 +11,8 @@
     "depends_on":
       "database":
         "condition": "service_healthy"
+      "migration":
+        "condition": "service_completed_successfully"
     "restart": "always"
     "healthcheck":
       "test":
@@ -52,6 +54,24 @@
       - "DAC_OVERRIDE"
       - "SETGID"
       - "SETUID"
+    "security_opt":
+      - "no-new-privileges:true"
+  "migration":
+    "command":
+      - "db"
+      - "migrate"
+    "environment":
+      "PGHOST": "database"
+      "PGPASSWORD": "${DATABASE_PASSWORD:?}"
+      "PGUSER": "postgres"
+      "REFLEX_ASYNC_DB_URL": "postgresql+psycopg://"
+      "REFLEX_DB_URL": "postgresql+psycopg://"
+    "depends_on":
+      "database":
+        "condition": "service_healthy"
+    "restart": "no"
+    "cap_drop":
+      - "ALL"
     "security_opt":
       - "no-new-privileges:true"
   "web-server":
