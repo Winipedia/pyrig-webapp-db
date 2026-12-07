@@ -10,7 +10,7 @@ from pyrig_webapp_db.rig.tools.web_app.framework import WebAppFramework
 
 
 class Database(Tool):
-    """Define database dependencies and container configuration values."""
+    """Wrapper around database tooling and functionality."""
 
     @override
     def dev_dependencies(self) -> tuple[str, ...]:
@@ -85,6 +85,14 @@ class Database(Tool):
             "--host=localhost",
             f"--username={self.default_user()}",
         )
+
+    def migrator(self) -> str:
+        """Return the database migrator tool name."""
+        return "alembic"
+
+    def migrator_dir(self) -> Path:
+        """Return the database migration directory."""
+        return Path("migrations")
 
     def default_user(self) -> str:
         """Return the database container's default superuser name."""

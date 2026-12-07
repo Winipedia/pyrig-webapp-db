@@ -3,7 +3,8 @@ WORKDIR /pyrig-webapp-db
 
 COPY --from=docker.io/oven/bun:slim /usr/local/bin/bun /usr/local/bin/bun
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
-COPY LICENSE README.md pyproject.toml rxconfig.py uv.lock ./
+COPY LICENSE README.md alembic.ini pyproject.toml rxconfig.py uv.lock ./
+COPY migrations migrations
 COPY src/pyrig_webapp_db src/pyrig_webapp_db
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1

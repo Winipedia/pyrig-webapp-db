@@ -77,6 +77,14 @@ class TestDatabase:
         """Test method."""
         assert Database.I.link_url() == "https://www.postgresql.org/docs/"
 
+    def test_migrator(self) -> None:
+        """Test method."""
+        assert Database.I.migrator() == "alembic"
+
+    def test_migrator_dir(self) -> None:
+        """Test method."""
+        assert Database.I.migrator_dir() == Path("migrations")
+
     def test_name(self) -> None:
         """Test method."""
         assert Database.I.name() == "postgresql"
