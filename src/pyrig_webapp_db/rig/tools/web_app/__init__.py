@@ -1,1 +1,1 @@
-"""Package initialization."""
+"""Web application framework integrations."""

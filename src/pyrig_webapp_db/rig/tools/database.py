@@ -86,13 +86,17 @@ class Database(Tool):
             f"--username={self.default_user()}",
         )
 
+    def local_migration_url(self) -> str:
+        """Return the SQLite URL used to generate local migrations."""
+        return "sqlite:///migration-dev.db"
+
+    def migrations_dir(self) -> Path:
+        """Return the database migration revisions directory."""
+        return self.migrator_dir() / "versions"
+
     def migrator(self) -> str:
         """Return the database migrator tool name."""
         return "alembic"
-
-    def migrator_dir(self) -> Path:
-        """Return the database migration directory."""
-        return Path("migrations")
 
     def default_user(self) -> str:
         """Return the database container's default superuser name."""
@@ -101,6 +105,10 @@ class Database(Tool):
     def driver(self) -> str:
         """Return the Python database driver package name."""
         return "psycopg"
+
+    def migrator_dir(self) -> Path:
+        """Return the database migration directory."""
+        return Path("migrations")
 
     def server(self) -> str:
         """Return the database server executable name."""

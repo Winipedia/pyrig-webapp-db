@@ -77,6 +77,14 @@ class TestDatabase:
         """Test method."""
         assert Database.I.link_url() == "https://www.postgresql.org/docs/"
 
+    def test_local_migration_url(self) -> None:
+        """Test method."""
+        assert Database.I.local_migration_url() == "sqlite:///migration-dev.db"
+
+    def test_migrations_dir(self) -> None:
+        """Test method."""
+        assert Database.I.migrations_dir() == Path("migrations") / "versions"
+
     def test_migrator(self) -> None:
         """Test method."""
         assert Database.I.migrator() == "alembic"

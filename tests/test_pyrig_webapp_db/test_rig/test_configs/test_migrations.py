@@ -8,6 +8,7 @@ from pyrig.core.resources import resource_content
 from pyrig_webapp_db.rig import resources
 from pyrig_webapp_db.rig.configs.migrations import (
     DatabaseMigratorConfigFile,
+    MakeMigrationsShellConfigFile,
     MigrationEnvironmentConfigFile,
     MigrationRevisionsInitConfigFile,
     MigrationRevisionTemplateConfigFile,
@@ -35,6 +36,28 @@ class TestDatabaseMigratorConfigFile:
     def test_stem(self) -> None:
         """Test method."""
         assert DatabaseMigratorConfigFile.I.stem() == "alembic"
+
+
+class TestMakeMigrationsShellConfigFile:
+    """Test class."""
+
+    def test_script(self) -> None:
+        """Test method."""
+        assert (
+            MakeMigrationsShellConfigFile.I.script()
+            == """message="${1}"
+
+export REFLEX_DB_URL="sqlite:///migration-dev.db"
+
+uv run reflex db migrate
+uv run reflex db makemigrations --message "${message}"
+uv run reflex db migrate
+"""
+        )
+
+    def test_stem(self) -> None:
+        """Test method."""
+        assert MakeMigrationsShellConfigFile.I.stem() == "make-migrations"
 
 
 class TestMigrationEnvironmentConfigFile:

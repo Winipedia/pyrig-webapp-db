@@ -6,10 +6,13 @@ from typing import override
 import alembic
 from pyrig.core.resources import resource_content
 from pyrig.rig.configs.base.python import InitConfigFile, PythonConfigFile
+from pyrig.rig.configs.base.shell import ShellConfigFile
 from pyrig.rig.configs.base.string_ import StringConfigFile
+from pyrig.rig.tools.packages.manager import PackageManager
 
 from pyrig_webapp_db.rig import resources
 from pyrig_webapp_db.rig.tools.database import Database
+from pyrig_webapp_db.rig.tools.web_app.framework import WebAppFramework
 
 
 class DatabaseMigratorConfigFile(StringConfigFile):
@@ -36,6 +39,34 @@ script_location = %(here)s/{Database.I.migrator_dir()}
     def stem(self) -> str:
         """Return the configuration stem."""
         return Database.I.migrator()
+
+
+class MakeMigrationsShellConfigFile(ShellConfigFile):
+    """Generate a script for creating migrations against a local database."""
+
+    @override
+    def script(self) -> str:
+        """Return commands to generate and apply a migration."""
+        migrate = PackageManager.I.run_args(*WebAppFramework.I.database_migrate_args())
+        message_var = "message"
+        make_migrations = PackageManager.I.run_args(
+            *WebAppFramework.I.database_make_migrations_args(
+                message=f'"${{{message_var}}}"',
+            ),
+        )
+        return f"""{message_var}="${{1}}"
+
+export {WebAppFramework.I.env_var_db_url()}="{Database.I.local_migration_url()}"
+
+{migrate}
+{make_migrations}
+{migrate}
+"""
+
+    @override
+    def stem(self) -> str:
+        """Return the migration script filename stem."""
+        return "make-migrations"
 
 
 class MigrationEnvironmentConfigFile(PythonConfigFile):
@@ -95,7 +126,7 @@ class MigrationRevisionsInitConfigFile(InitConfigFile):
     @override
     def parent_path(self) -> Path:
         """Return the migration revisions package directory."""
-        return Database.I.migrator_dir() / "versions"
+        return Database.I.migrations_dir()
 
 
 class MigrationsInitConfigFile(InitConfigFile):

@@ -109,6 +109,7 @@ groups = [
 priority = 9
 args = [
   "--exclude-files=^\\.bestpractices\\.json$",
+  "--exclude-files=^migrations/versions/",
 ]
 
 [[repos.hooks]]

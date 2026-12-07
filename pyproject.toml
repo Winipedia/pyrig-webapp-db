@@ -33,7 +33,9 @@ dependencies = [
   "pyrig-containers>=4.30.3",
   "pyrig-webapp>=0.38.0",
   "reflex[db]>=0.11.0",
+  "sqlalchemy>=2.1.10",
   "sqlalchemy-abstractions>=0.1.1",
+  "sqlmodel>=0.0.50",
 ]
 
 [project.urls]

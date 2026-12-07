@@ -1,6 +1,7 @@
 """Test module."""
 
 from pyrig_webapp_db.rig.configs.containers.compose import (
+    ComposeAppOverrideConfigFile,
     ComposeBuildConfigFile,
     ComposeConfigFile,
     ComposePullConfigFile,
@@ -12,11 +13,31 @@ class TestComposeAppOverrideConfigFile:
 
     def test__configs(self) -> None:
         """Test method."""
-        raise NotImplementedError
+        assert ComposeBuildConfigFile.I._configs() == {  # noqa: SLF001
+            "services": {
+                "app": {"build": {}},
+                "migration": {"build": {}},
+            },
+        }
+        assert ComposePullConfigFile.I._configs() == {  # noqa: SLF001
+            "services": {
+                "app": {
+                    "image": "ghcr.io/winipedia/pyrig-webapp-db:latest",
+                    "pull_policy": "always",
+                },
+                "migration": {
+                    "image": "ghcr.io/winipedia/pyrig-webapp-db:latest",
+                    "pull_policy": "always",
+                },
+            },
+        }
 
     def test_service_migration_settings(self) -> None:
         """Test method."""
-        raise NotImplementedError
+        assert (
+            "service_migration_settings"
+            in ComposeAppOverrideConfigFile.__abstractmethods__
+        )
 
 
 class TestComposeBuildConfigFile:
@@ -130,7 +151,7 @@ class TestComposeConfigFile:
 
     def test_service_database_ports(self) -> None:
         """Test method."""
-        raise NotImplementedError
+        assert ComposeConfigFile.I.service_database_ports() == []
 
     def test_service_database_pull_policy(self) -> None:
         """Test method."""
@@ -195,43 +216,66 @@ class TestComposeConfigFile:
 
     def test_service_migration_cap_add(self) -> None:
         """Test method."""
-        raise NotImplementedError
+        assert ComposeConfigFile.I.service_migration_cap_add() == []
 
     def test_service_migration_command(self) -> None:
         """Test method."""
-        raise NotImplementedError
+        assert ComposeConfigFile.I.service_migration_command() == ["db", "migrate"]
 
     def test_service_migration_depends_on(self) -> None:
         """Test method."""
-        raise NotImplementedError
+        assert ComposeConfigFile.I.service_migration_depends_on() == {
+            "database": {"condition": "service_healthy"},
+        }
 
     def test_service_migration_environment(self) -> None:
         """Test method."""
-        raise NotImplementedError
+        assert ComposeConfigFile.I.service_migration_environment() == {
+            "REFLEX_DB_URL": "postgresql+psycopg://",
+            "REFLEX_ASYNC_DB_URL": "postgresql+psycopg://",
+            "PGHOST": "database",
+            "PGUSER": "postgres",
+            "PGPASSWORD": "${DATABASE_PASSWORD:?}",
+        }
 
     def test_service_migration_health_check(self) -> None:
         """Test method."""
-        raise NotImplementedError
+        assert ComposeConfigFile.I.service_migration_health_check() == {}
 
     def test_service_migration_name(self) -> None:
         """Test method."""
-        raise NotImplementedError
+        assert ComposeConfigFile.I.service_migration_name() == "migration"
 
     def test_service_migration_ports(self) -> None:
         """Test method."""
-        raise NotImplementedError
+        assert ComposeConfigFile.I.service_migration_ports() == []
 
     def test_service_migration_restart(self) -> None:
         """Test method."""
-        raise NotImplementedError
+        assert ComposeConfigFile.I.service_migration_restart() == "no"
 
     def test_service_migration_settings(self) -> None:
         """Test method."""
-        raise NotImplementedError
+        assert ComposeConfigFile.I.service_migration_settings() == {
+            "command": ["db", "migrate"],
+            "environment": {
+                "REFLEX_DB_URL": "postgresql+psycopg://",
+                "REFLEX_ASYNC_DB_URL": "postgresql+psycopg://",
+                "PGHOST": "database",
+                "PGUSER": "postgres",
+                "PGPASSWORD": "${DATABASE_PASSWORD:?}",
+            },
+            "volumes": [],
+            "depends_on": {"database": {"condition": "service_healthy"}},
+            "health_check": {},
+            "cap_add": [],
+            "ports": [],
+            "restart": "no",
+        }
 
     def test_service_migration_volumes(self) -> None:
         """Test method."""
-        raise NotImplementedError
+        assert ComposeConfigFile.I.service_migration_volumes() == []
 
     def test_services(self) -> None:
         """Test method."""

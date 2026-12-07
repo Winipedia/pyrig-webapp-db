@@ -16,6 +16,23 @@ class WebAppFramework(BaseWebAppFramework):
         """Add additional runtime dependencies."""
         return (*super().runtime_dependencies(), "sqlalchemy-abstractions")
 
+    def database_make_migrations_args(
+        self,
+        *args: str,
+        message: str | None = None,
+    ) -> Args:
+        """Return command-line arguments for generating database migrations.
+
+        Args:
+            *args: Additional arguments appended after ``makemigrations``.
+            message: Optional description for the generated migration.
+        """
+        return self.database_args(
+            "makemigrations",
+            *(("--message", message) if message is not None else ()),
+            *args,
+        )
+
     def database_migrate_args(self, *args: str) -> Args:
         """Return database migration command-line arguments.
 
