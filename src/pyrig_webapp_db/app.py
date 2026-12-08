@@ -7,7 +7,11 @@ from pyrig_webapp_db.example import ExampleState, example
 
 def index() -> rx.Component:
     """A simple page."""
-    return rx.el.p("Hello, World!")
+    return rx.el.p(
+        "Hello, World! Check out the ",
+        rx.link("Example", href="/example"),
+        ".",
+    )
 
 
 app = rx.App()
