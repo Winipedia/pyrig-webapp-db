@@ -59,3 +59,61 @@
 > A pyrig-webapp plugin that adds database functionality.
 
 ---
+
+## Overview
+
+pyrig-webapp-db extends [pyrig-webapp](https://github.com/Winipedia/pyrig-webapp)
+with a PostgreSQL database and Alembic migrations for a Reflex application.
+
+## Requirements
+
+- Meet the requirements of
+  [pyrig-webapp](https://github.com/Winipedia/pyrig-webapp), including its
+  container and host requirements.
+- Set a non-empty `DATABASE_PASSWORD` in the project-root `.env` file or the
+  environment before starting Compose. Keep the password out of version control.
+- For GitHub Actions deployment, configure the `DATABASE_PASSWORD` secret in
+  addition to the secrets required by pyrig-webapp.
+
+## What it adds
+
+- **Database service** — PostgreSQL runs alongside the app with a persistent
+  volume and a readiness check; its port is not published to the host.
+- **Database tooling** — Reflex database support, the Psycopg driver, and
+  SQLAlchemy Abstractions are added as runtime dependencies.
+- **Migrations** — Alembic configuration, a models package, and a script for
+  generating revisions against a local SQLite database.
+- **Container startup** — a one-shot migration service applies committed
+  revisions after PostgreSQL is healthy and before the app starts.
+- **Deployment environment** — host setup synchronizes the database password
+  alongside the web app's site address.
+
+## Usage
+
+```bash
+uv add pyrig-webapp-db --dev
+uv run pyrig sync
+```
+
+Define and import your models in the application, then generate a migration
+from the project root:
+
+```bash
+bash scripts/make-migrations.sh "describe the change"
+```
+
+The script applies existing migrations, generates a revision, and applies it to
+the local `migrations.db` SQLite database. Review and commit the generated
+revision before deployment; see the documentation for migration limitations.
+
+After setting `DATABASE_PASSWORD`, start the application and database:
+
+```bash
+bash scripts/compose-up.sh build
+# or to use the published image
+bash scripts/compose-up.sh pull
+```
+
+## Documentation
+
+Full documentation is available on the [documentation site](https://Winipedia.github.io/pyrig-webapp-db).
