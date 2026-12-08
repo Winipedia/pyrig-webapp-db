@@ -1,9 +1,11 @@
 """Test module."""
 
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import alembic
 from pyrig.core.resources import resource_content
+from reflex.utils.migrations import TEMPLATE_ENV_PY
 
 from pyrig_webapp_db.rig import resources
 from pyrig_webapp_db.rig.configs.migrations import (
@@ -69,6 +71,21 @@ class TestMigrationEnvironmentConfigFile:
             "migration_env",
             resources,
         )
+
+    def test_content_is_up_to_date(self) -> None:
+        """Check that similarity to Reflex's template has not changed.
+
+        Update the baseline after reviewing intentional changes.
+        """
+        local = MigrationEnvironmentConfigFile.I.content().splitlines()
+        upstream = TEMPLATE_ENV_PY.read_text(encoding="utf-8").splitlines()
+        similarity = SequenceMatcher(None, local, upstream, autojunk=False).ratio()
+        similarity = round(similarity, 4)
+        baseline = 0.5680
+        assert similarity == baseline, f"""Migration environment similarity changed.
+The similarity between the local and upstream templates changed
+from {baseline} to {similarity}.
+Review Reflex's template changes."""
 
     def test_parent_path(self) -> None:
         """Test method."""
