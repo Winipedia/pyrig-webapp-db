@@ -88,7 +88,7 @@ class Database(Tool):
 
     def local_migration_url(self) -> str:
         """Return the SQLite URL used to generate local migrations."""
-        return "sqlite:///migration-dev.db"
+        return "sqlite:///migrations.db"
 
     def migrations_dir(self) -> Path:
         """Return the database migration revisions directory."""

@@ -47,7 +47,7 @@ class TestMakeMigrationsShellConfigFile:
             MakeMigrationsShellConfigFile.I.script()
             == """message="${1}"
 
-export REFLEX_DB_URL="sqlite:///migration-dev.db"
+export REFLEX_DB_URL="sqlite:///migrations.db"
 
 uv run reflex db migrate
 uv run reflex db makemigrations --message "${message}"

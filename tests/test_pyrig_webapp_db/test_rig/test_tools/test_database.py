@@ -79,7 +79,7 @@ class TestDatabase:
 
     def test_local_migration_url(self) -> None:
         """Test method."""
-        assert Database.I.local_migration_url() == "sqlite:///migration-dev.db"
+        assert Database.I.local_migration_url() == "sqlite:///migrations.db"
 
     def test_migrations_dir(self) -> None:
         """Test method."""
