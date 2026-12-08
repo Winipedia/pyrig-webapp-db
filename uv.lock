@@ -2267,11 +2267,11 @@ wheels = [
 
 [[package]]
 name = "reflex-build-sdk"
-version = "0.1.5"
+version = "0.1.6"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/71/6f/69002c4c4abd8f46acef27d74b7f6d95501e0ec53516f5cb3483a16eb183/reflex_build_sdk-0.1.5.tar.gz", hash = "sha256:dda2c9c9b0e1b31bfbee4ecee60b78ed600af7effa69b86bd4e008d642d8af7e", size = 97425, upload-time = "2026-12-04T20:42:12.978Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/73/b1/4620e937b6d41978c990fbdcf2abe7a86c89d9a869324db6361011eec31d/reflex_build_sdk-0.1.6.tar.gz", hash = "sha256:e000aa7bd2153a23a59e6b9d7d7c7bb60d6788b6ef0d97d30e0c99371a5a12fe", size = 99365, upload-time = "2026-12-08T01:30:06.191Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/82/4f/2d52f0ad72fe4db6867f1b14e25d11acc4556227a661ce84cfc70ffb2f65/reflex_build_sdk-0.1.5-py3-none-any.whl", hash = "sha256:47284ed166aaba7be29f990ad512502281e9bf26b37372ccaa846ba82ecf8c8e", size = 122282, upload-time = "2026-12-04T20:42:12.033Z" },
+    { url = "https://files.pythonhosted.org/packages/05/bb/d4561449a5a5ea7486f17185be8b38ebde4e7e02077f1f023fe9c929b242/reflex_build_sdk-0.1.6-py3-none-any.whl", hash = "sha256:963cf2af601d46931221ab7b57f504ba8bd8cd8a5914975c6e4cdc84cc830546", size = 124034, upload-time = "2026-12-08T01:30:05.284Z" },
 ]
 
 [package.optional-dependencies]
@@ -2443,7 +2443,7 @@ wheels = [
 
 [[package]]
 name = "reflex-hosting-cli"
-version = "0.2.5"
+version = "0.2.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -2453,9 +2453,9 @@ dependencies = [
     { name = "reflex-build-sdk", extra = ["httpx2"] },
     { name = "rich" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9a/93/3741956e4defaa572e7cb369172bc0ac56533f602fbb22cc7c0ce1e81074/reflex_hosting_cli-0.2.5.tar.gz", hash = "sha256:4d44e058320ca0656daafd08542714de0cb7efa64081e9ce9f0c2aefc9cc62ff", size = 84632, upload-time = "2026-12-04T21:07:44.661Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a0/83/c926bbdb67436b76ca76668ab9a6f80879ecf4bc6ede58d5ca9d457616ed/reflex_hosting_cli-0.2.6.tar.gz", hash = "sha256:f19b154cc77ff16097d6deaebcd6f58767f5b62fd06faa31b0b3252318fc695f", size = 84651, upload-time = "2026-12-08T01:30:05.933Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/66/12/aaa6a918d0b7aaaee9482f16c49d8643e41e0709c347526c7b6a7cd89432/reflex_hosting_cli-0.2.5-py3-none-any.whl", hash = "sha256:24307967bfb9875f17ead416fd44a43bec9231179017a5581a2ef8a9196d0559", size = 93859, upload-time = "2026-12-04T21:07:43.564Z" },
+    { url = "https://files.pythonhosted.org/packages/aa/b0/e1bf2fa2d120b95f8f15b92210bc90ee50e3fecc23dbb446317638e396de/reflex_hosting_cli-0.2.6-py3-none-any.whl", hash = "sha256:2d6ab82a5179513dfdee4e84a89451218f0e29b5bbb5042967786cc32f1e5d3b", size = 93860, upload-time = "2026-12-08T01:30:04.955Z" },
 ]
 
 [[package]]
