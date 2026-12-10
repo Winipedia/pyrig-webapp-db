@@ -81,7 +81,7 @@ class TestMigrationEnvironmentConfigFile:
         upstream = TEMPLATE_ENV_PY.read_text(encoding="utf-8").splitlines()
         similarity = SequenceMatcher(None, local, upstream, autojunk=False).ratio()
         similarity = round(similarity, 4)
-        baseline = 0.5680
+        baseline = 0.5268
         assert similarity == baseline, f"""Migration environment similarity changed.
 The similarity between the local and upstream templates changed
 from {baseline} to {similarity}.
