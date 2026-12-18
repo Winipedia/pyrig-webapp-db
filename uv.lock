@@ -1829,7 +1829,7 @@ wheels = [
 
 [[package]]
 name = "pyrig-webapp-db"
-version = "0.7.18"
+version = "0.8.1"
 source = { editable = "." }
 dependencies = [
     { name = "alembic" },
