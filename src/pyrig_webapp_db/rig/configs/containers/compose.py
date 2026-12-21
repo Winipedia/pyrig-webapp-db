@@ -104,11 +104,14 @@ class ComposeConfigFile(BaseComposeConfigFile):
             "command": self.service_migration_command(),
             "environment": self.service_migration_environment(),
             "volumes": self.service_migration_volumes(),
+            "tmpfs": self.service_migration_tmpfs(),
             "depends_on": self.service_migration_depends_on(),
             "health_check": self.service_migration_health_check(),
             "cap_add": self.service_migration_cap_add(),
             "ports": self.service_migration_ports(),
             "restart": self.service_migration_restart(),
+            "cpus": self.service_migration_cpus(),
+            "memory": self.service_migration_memory(),
         }
 
     def service_migration_cap_add(self) -> list[str]:
@@ -119,9 +122,13 @@ class ComposeConfigFile(BaseComposeConfigFile):
         """Return the migration command."""
         return list(
             WebAppFramework.I.database_migrate_args()[
-                len(ContainerfileConfigFile.I.project_entrypoint_args()) :
+                len(ContainerfileConfigFile.I.entrypoint_args()) :
             ],
         )
+
+    def service_migration_cpus(self) -> float:
+        """Return the CPU limit for the migration service."""
+        return 1
 
     def service_migration_depends_on(self) -> dict[str, Any]:
         """Return the migration service dependencies."""
@@ -135,6 +142,10 @@ class ComposeConfigFile(BaseComposeConfigFile):
         """Return the migration service health check."""
         return {}
 
+    def service_migration_memory(self) -> str:
+        """Return the memory limit for the migration service."""
+        return "1G"
+
     def service_migration_ports(self) -> list[dict[str, Any]]:
         """Return port mappings for the migration service."""
         return []
@@ -142,6 +153,10 @@ class ComposeConfigFile(BaseComposeConfigFile):
     def service_migration_restart(self) -> str:
         """Return the migration service restart policy."""
         return "no"
+
+    def service_migration_tmpfs(self) -> list[Path]:
+        """Return temporary mounts needed to load the web app."""
+        return self.service_app_tmpfs()
 
     def service_migration_volumes(self) -> list[dict[str, Any]]:
         """Return volume mounts for the migration service."""
@@ -158,7 +173,7 @@ class ComposeConfigFile(BaseComposeConfigFile):
     def service_database_settings(self) -> dict[str, Any]:
         """Return settings for the database container service."""
         return {
-            "image": self.service_database_image(),
+            "image": Database.I.container_image(),
             "pull_policy": self.service_database_pull_policy(),
             "environment": self.service_database_environment(),
             "volumes": self.service_database_volumes(),
@@ -166,11 +181,17 @@ class ComposeConfigFile(BaseComposeConfigFile):
             "health_check": self.service_database_health_check(),
             "cap_add": self.service_database_cap_add(),
             "ports": self.service_database_ports(),
+            "cpus": self.service_database_cpus(),
+            "memory": self.service_database_memory(),
         }
 
     def service_database_cap_add(self) -> list[str]:
         """Return capabilities required by the database container."""
         return ["CHOWN", "DAC_OVERRIDE", "SETGID", "SETUID"]
+
+    def service_database_cpus(self) -> float:
+        """Return the CPU limit for the database container."""
+        return 4
 
     def service_database_depends_on(self) -> dict[str, Any]:
         """Return the database container service dependencies."""
@@ -189,9 +210,9 @@ class ComposeConfigFile(BaseComposeConfigFile):
             start_interval="1s",
         )
 
-    def service_database_image(self) -> str:
-        """Return the database container image."""
-        return Database.I.container_image()
+    def service_database_memory(self) -> str:
+        """Return the memory limit for the database container."""
+        return "16G"
 
     def service_database_ports(self) -> list[dict[str, Any]]:
         """Return port mappings for the database service."""

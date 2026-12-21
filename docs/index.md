@@ -50,7 +50,7 @@
 [![WebAppFramework](https://img.shields.io/badge/reflex-1C1C1E?logo=reflex&logoColor=white)](https://github.com/reflex-dev/reflex)
 [![WebServer](https://img.shields.io/badge/caddy-0059D1?logo=caddy&logoColor=22B638)](https://github.com/caddyserver/caddy)
 <!-- project-info -->
-[![ContainerRegistry](https://img.shields.io/badge/GHCR-Container_Image-black?logo=github&logoColor=white)](https://github.com/Winipedia/pyrig-webapp-db/pkgs/container/pyrig-webapp-db)
+[![ContainerRegistry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fghcr-badge.elias.eu.org%2Fapi%2FWinipedia%2Fpyrig-webapp-db%2Fpyrig-webapp-db&query=downloadCount&label=GHCR&logo=github&logoColor=white&color=black)](https://github.com/Winipedia/pyrig-webapp-db/pkgs/container/pyrig-webapp-db)
 [![DocsBuilder](https://img.shields.io/badge/Documentation-zensical-326CE5)](https://Winipedia.github.io/pyrig-webapp-db)
 [![PackageIndex](https://img.shields.io/pypi/v/pyrig-webapp-db?logo=pypi&logoColor=white)](https://pypi.org/project/pyrig-webapp-db)
 [![ProgrammingLanguage](https://img.shields.io/pypi/pyversions/pyrig-webapp-db)](https://www.python.org)
@@ -84,8 +84,8 @@ initializing a new database volume. Changing the environment variable alone
 does not change the password in an already initialized database.
 
 For automated deployment, configure the `DATABASE_PASSWORD` GitHub Actions
-secret in addition to the `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`, and
-`SITE_ADDRESS` secrets required by pyrig-webapp and the inherited pyrig
+secret in addition to the `BIND_IP`, `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`,
+and `SITE_ADDRESS` secrets required by pyrig-webapp and the inherited pyrig
 secrets. Host setup requires an Ubuntu host reachable over SSH; it installs and
 upgrades packages and replaces the host's IPv4 and IPv6 INPUT firewall rules.
 See the webapp documentation before deploying.
@@ -174,11 +174,13 @@ revision files, so review them for secrets yourself.
 ### Container image and Compose services
 
 The plugin extends the webapp Containerfile to copy `alembic.ini` and the
-`migrations` directory into the app image. Compose adds a `database` service
-using `docker.io/library/postgres:latest` with an always-pull policy, a
-`pg_isready` health check, and a `database-data` volume mounted at
-`/var/lib/postgresql`. It publishes no database port. The service drops all
-Linux capabilities and adds `CHOWN`, `DAC_OVERRIDE`, `SETGID`, and `SETUID`.
+`migrations` directory into the app image. Compose adds a pinned PostgreSQL
+`database` service with an always-pull policy, 4 CPU and 16 GiB memory limits,
+a `pg_isready` health check, and a `database-data` volume mounted at
+`/var/lib/postgresql`. It publishes no database port. These are generous
+defaults, not universal sizing recommendations; tune them for the workload and
+host. The service drops all Linux capabilities and adds `CHOWN`,
+`DAC_OVERRIDE`, `SETGID`, and `SETUID`.
 
 The app and one-shot `migration` service use
 `REFLEX_DB_URL=postgresql+psycopg://` and the same asynchronous URL.
@@ -188,6 +190,8 @@ database container. Compose requires the password to be non-empty.
 
 The migration service uses the same locally built or published image as the
 app, waits for the database to be healthy, and runs `reflex db migrate` once.
+It shares the app's temporary writable mounts so Reflex can load the app with
+a read-only root filesystem.
 The app waits for both database readiness and successful migration completion;
 the Caddy web server then waits for the app. A failed migration prevents app
 startup.

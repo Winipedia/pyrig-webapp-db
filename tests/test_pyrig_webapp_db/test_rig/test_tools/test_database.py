@@ -2,9 +2,13 @@
 
 from pathlib import Path
 
+import pytest
+import requests
+from pyrig.core.resources import resource_content
 from pyrig.core.subprocesses import Args
 from pyrig.rig.tools.base.tool import Group
 
+from pyrig_webapp_db.rig import resources
 from pyrig_webapp_db.rig.tools.database import Database
 
 
@@ -17,7 +21,10 @@ class TestDatabase:
 
     def test_container_image(self) -> None:
         """Test method."""
-        assert Database.I.container_image() == "docker.io/library/postgres:latest"
+        assert Database.I.container_image() == (
+            "database_container_image",
+            resources,
+        )
 
     def test_data_directory(self) -> None:
         """Test method."""
@@ -96,6 +103,43 @@ class TestDatabase:
     def test_name(self) -> None:
         """Test method."""
         assert Database.I.name() == "postgresql"
+
+    def test_remote_container_image(
+        self,
+        *,
+        on_linux_and_latest_python_version_or_not_in_ci: bool,
+    ) -> None:
+        """Check that the pinned PostgreSQL image is current."""
+        if not on_linux_and_latest_python_version_or_not_in_ci:
+            pytest.skip("Remote check runs once in the CI matrix")
+
+        image, version, algorithm, digest = resource_content(
+            *Database.I.container_image(),
+        ).splitlines()
+        response = requests.get(
+            "https://www.postgresql.org/versions.json",
+            timeout=(3, 10),
+        )
+        response.raise_for_status()
+        current_release = next(
+            release for release in response.json() if release["current"]
+        )
+        latest_version = f"{current_release['major']}.{current_release['latestMinor']}"
+        assert version == latest_version, (
+            f"Update PostgreSQL image version from {version} to {latest_version} "
+            "and refresh its digest"
+        )
+
+        repository = image.removeprefix("docker.io/")
+        response = requests.get(
+            f"https://hub.docker.com/v2/repositories/{repository}/tags/{version}",
+            timeout=(3, 10),
+        )
+        response.raise_for_status()
+        latest_digest = response.json()["digest"]
+        assert f"{algorithm}:{digest}" == latest_digest, (
+            f"Update PostgreSQL image digest for version {version}"
+        )
 
     def test_runtime_dependencies(self) -> None:
         """Test method."""

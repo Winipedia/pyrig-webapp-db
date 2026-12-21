@@ -1,11 +1,13 @@
 """Database integration for web applications."""
 
 from pathlib import Path
+from types import ModuleType
 from typing import override
 
 from pyrig.core.subprocesses import Args
 from pyrig.rig.tools.base.tool import Group, Tool
 
+from pyrig_webapp_db.rig import resources
 from pyrig_webapp_db.rig.tools.web_app.framework import WebAppFramework
 
 
@@ -50,9 +52,9 @@ class Database(Tool):
         """Return the database connection URL."""
         return f"{self.name()}+{self.driver()}://"
 
-    def container_image(self) -> str:
-        """Return the database container image reference."""
-        return f"docker.io/library/{self.server()}:latest"
+    def container_image(self) -> tuple[str, ModuleType]:
+        """Return the pinned database image resource."""
+        return ("database_container_image", resources)
 
     def data_directory(self) -> Path:
         """Return the database data directory inside the container."""

@@ -10,5 +10,6 @@ class TestEnvHostShellConfigFile:
         """Test method."""
         assert EnvHostShellConfigFile.I.required_env_vars() == (
             "SITE_ADDRESS",
+            "BIND_IP",
             "DATABASE_PASSWORD",
         )
